@@ -1,13 +1,22 @@
 <script lang="ts">
-	export let label: string;
-	export let fontSize: number = 16;
-	export let value: string = 'on';
-	export let onclick: ((checked: boolean) => void) | undefined = undefined;
+	interface Props {
+		label: string;
+		fontSize?: number;
+		value?: string;
+		onclick?: ((checked: boolean) => void) | undefined;
+	}
 
-	let checked: boolean = false;
-	const uniqueID: number = Math.floor(Math.random() * 100);
+	let {
+		label,
+		fontSize = 16,
+		value = $bindable('on'),
+		onclick = undefined
+	}: Props = $props();
 
-	function handleClick(): void {
+	let checked = $state(false);
+	const uniqueID = Math.floor(Math.random() * 100);
+
+	function handleClick() {
 		checked = !checked;
 		value = checked ? 'on' : 'off';
 

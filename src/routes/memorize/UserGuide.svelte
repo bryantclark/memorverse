@@ -1,5 +1,9 @@
 <script lang="ts">
-	export let isOpen = true;
+	interface Props {
+		isOpen?: boolean;
+	}
+
+	let { isOpen = $bindable(true) }: Props = $props();
 </script>
 
 <div class="guide-container {isOpen ? 'open' : ''}">

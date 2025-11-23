@@ -4,7 +4,9 @@
 
 <header>
 	<div class="container">
-		<h1 onclick={() => goto('/')}>MemorVerse</h1>
+		<button class="logo-btn" onclick={() => goto('/')}>
+            <h1>MemorVerse</h1>
+        </button>
 		<!-- If I add more fetures I'll add a nav but it doesnt make sense right now -->
 	</div>
 </header>
@@ -30,11 +32,21 @@
 		margin: 0 auto;
 	}
 
+    .logo-btn {
+        background: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+        cursor: pointer;
+        color: inherit;
+    }
+
 	h1 {
 		font-size: 2rem;
 		font-weight: 700;
 		cursor: pointer;
 		transition: opacity 0.3s ease-in-out;
+        margin: 0;
 	}
 
 	h1:hover {
